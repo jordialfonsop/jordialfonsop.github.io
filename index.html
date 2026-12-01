@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jordi Alfonso — Links</title>
+  <meta name="description" content="Jordi Alfonso, XR Software Engineer. Portfolio, contact and socials.">
+  <meta name="theme-color" content="#0C0C0D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&family=Inter:wght@400;700&display=swap">
+  <style>
+    /* Monochrome HUD, matching the business card. Single dark look by design. */
+    :root {
+      --bg: #0C0C0D;
+      --white: #EDEDED;
+      --grey: #7C7C80;
+      --line: #2A2A2E;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cousine", "Liberation Mono", "Courier New", monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      background: var(--bg); color: var(--white); font-family: var(--mono);
+      min-height: 100vh; position: relative; overflow-x: hidden;
+      padding-block: 48px 220px;
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+      display: flex; justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    #terrain { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 260px; pointer-events: none; }
+
+    main {
+      position: relative; z-index: 1; width: 100%; max-width: 460px;
+      padding: 28px 22px; display: flex; flex-direction: column; gap: 28px;
+    }
+    main::before, main::after, .br::before, .br::after {
+      content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--white);
+    }
+    main::before { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+    main::after { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+    .br::before { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+    .br::after { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .micro { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .barcode { height: 14px; width: 84px; flex: none;
+      background: repeating-linear-gradient(90deg, var(--white) 0 2px, transparent 2px 4px, var(--white) 4px 5px, transparent 5px 8px, var(--white) 8px 11px, transparent 11px 12px); }
+
+    header { display: flex; flex-direction: column; gap: 8px; }
+    h1 { font-family: var(--sans); font-weight: 700; text-transform: uppercase; letter-spacing: -.02em;
+      font-size: clamp(34px, 10vw, 46px); line-height: 1; text-wrap: balance; }
+    .role { font-family: var(--sans); font-weight: 400; font-size: clamp(20px, 5.6vw, 26px); letter-spacing: -.01em; }
+
+    .ruler { height: 10px; border-bottom: 1px solid var(--white);
+      background:
+        repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 40px) bottom / 100% 10px no-repeat,
+        repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat; }
+
+    ul { list-style: none; display: flex; flex-direction: column; }
+    a.row {
+      display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
+      padding: 13px 8px; border-bottom: 1px solid var(--line);
+      color: var(--white); text-decoration: none; font-size: 15px;
+      transition: background .12s ease, color .12s ease;
+    }
+    a.row .k { color: var(--grey); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    a.row .v { overflow-wrap: anywhere; }
+    a.row .go { color: var(--grey); }
+    a.row:hover, a.row:focus-visible { background: var(--white); color: var(--bg); outline: none; }
+    a.row:hover .k, a.row:hover .go, a.row:focus-visible .k, a.row:focus-visible .go { color: var(--bg); }
+    a.row.primary { background: var(--white); color: var(--bg); font-weight: 700; border: 0; }
+    a.row.primary .k, a.row.primary .go { color: var(--bg); }
+    a.row.primary:hover, a.row.primary:focus-visible { background: var(--bg); color: var(--white); outline: 1px solid var(--white); }
+    a.row.primary:hover .k, a.row.primary:hover .go { color: var(--white); }
+    a.row.save { border: 1px solid var(--white); margin-block: 8px; }
+
+    @media (max-width: 420px) {
+      main { padding: 24px 14px; }
+      a.row { grid-template-columns: 62px minmax(0, 1fr) auto; font-size: 13px; padding-inline: 6px; }
+      a.row .k { font-size: 10.5px; letter-spacing: .06em; }
+    }
+    .status { display: flex; align-items: center; gap: 10px; }
+    .status::before { content: ""; width: 8px; height: 8px; background: var(--white); animation: blink 1.6s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .status::before { animation: none; } a.row { transition: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <main>
+    <span class="br" aria-hidden="true"></span>
+    <div class="top">
+      <span class="micro">ID // CONTACT.CARD</span>
+      <span class="barcode" aria-hidden="true"></span>
+    </div>
+
+    <header>
+      <h1>Jordi Alfonso</h1>
+      <p class="role">XR Software Engineer</p>
+    </header>
+
+    <div class="ruler" aria-hidden="true"></div>
+
+    <ul>
+      <li><a class="row primary" href="portfolio/"><span class="k">Work</span><span class="v">Portfolio: XR projects</span><span class="go" aria-hidden="true">&gt;</span></a></li>
+      <li><a class="row save" href="contact.vcf" download="Jordi-Alfonso.vcf"><span class="k">Save</span><span class="v">Add to contacts</span><span class="go" aria-hidden="true">↓</span></a></li>
+      <li><a class="row" href="mailto:jordialfonsop@gmail.com"><span class="k">Mail</span><span class="v">jordialfonsop@gmail.com</span><span class="go" aria-hidden="true">&gt;</span></a></li>
+      <li><a class="row" href="https://www.linkedin.com/in/jordi-alfonso-poza/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">/in/jordi-alfonso-poza</span><span class="go" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="https://github.com/jordialfonsop" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">@jordialfonsop</span><span class="go" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="https://jordialfonsop.itch.io" target="_blank" rel="noopener"><span class="k">itch.io</span><span class="v">jordialfonsop.itch.io</span><span class="go" aria-hidden="true">↗</span></a></li>
+    </ul>
+
+    <p class="micro status">Status: open to connect</p>
+  </main>
+
+  <script>
+    // Wireframe terrain: the same height field as the back of the card, drifting slowly.
+    (() => {
+      const cv = document.getElementById('terrain');
+      const ctx = cv.getContext('2d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const g = (u, v, cu, cv_, su, sv, a) => a * Math.exp(-((u - cu) ** 2 / su + (v - cv_) ** 2 / sv));
+      const hgt = (u, v) => g(u, v, .9, .55, .35, .05, 1) + g(u, v, -1.3, .4, .5, .04, .75) + g(u, v, 2.2, .8, .6, .06, .9)
+        + g(u, v, -.2, .25, .25, .02, .35) + .08 * Math.sin(5 * u + 3 * v) * Math.cos(9 * v);
+      let w, h, t = 0;
+      function size() {
+        const r = devicePixelRatio || 1;
+        w = cv.clientWidth; h = cv.clientHeight;
+        cv.width = w * r; cv.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const f = h * .55, horizon = h * .32, amp = 1.25;
+        const proj = (u, v) => { const z = 1 + v * 4; return [w / 2 + u * f / z * (w / h) * .55, horizon + (1 - amp * hgt(u + Math.sin(t) * .3, v)) * f / z]; };
+        for (let j = 0; j <= 22; j++) {
+          const v = j / 22; ctx.strokeStyle = `rgba(237,237,237,${(.85 - .7 * v).toFixed(3)})`; ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let i = -40; i <= 40; i++) { const [x, y] = proj(i / 8, v); i === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+          ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(237,237,237,.35)';
+        for (let i = -40; i <= 40; i += 2) {
+          ctx.beginPath();
+          for (let j = 0; j <= 22; j++) { const [x, y] = proj(i / 8, j / 22); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.stroke();
+        }
+      }
+      function loop() { t += .0015; draw(); requestAnimationFrame(loop); }
+      size(); addEventListener('resize', () => { size(); draw(); });
+      still ? draw() : loop();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Alfonso Poza;Jordi;;;
+FN:Jordi Alfonso
+TITLE:XR Software Engineer
+EMAIL;TYPE=INTERNET:jordialfonsop@gmail.com
+ADR;TYPE=WORK:;;;Barcelona;;;Spain
+URL:https://jordialfonsop.github.io/portfolio/
+URL:https://www.linkedin.com/in/jordi-alfonso-poza/
+URL:https://github.com/jordialfonsop
+END:VCARD

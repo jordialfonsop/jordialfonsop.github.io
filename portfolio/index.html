@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jordi Alfonso — XR Software Engineer</title>
+  <meta name="description" content="Jordi Alfonso, XR Software Engineer in Barcelona. AR and VR software in Unity and Unreal Engine, with a focus on medical applications.">
+  <meta name="theme-color" content="#0C0C0D">
+  <meta property="og:title" content="Jordi Alfonso — XR Software Engineer">
+  <meta property="og:description" content="AR / VR / MR software in Unity and Unreal Engine. Barcelona.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&family=Inter:wght@400;500;700&display=swap">
+  <style>
+    /* Monochrome HUD, matching the business card. Single dark look by design.
+       Layout: a fixed HUD frame (corner brackets + readouts) over one centred column of sections. */
+    :root {
+      --bg: #0C0C0D;
+      --panel: #111113;
+      --white: #EDEDED;
+      --grey: #7C7C80;
+      --line: #26262A;
+      --dim: #46464C;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cousine", "Liberation Mono", "Courier New", monospace;
+      --gutter: max(20px, env(safe-area-inset-left, 0px));
+      --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+      --wrap: 1080px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--white); font-family: var(--sans);
+      font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    ::selection { background: var(--white); color: var(--bg); }
+    :focus-visible { outline: 1px solid var(--white); outline-offset: 3px; }
+
+    .mono { font-family: var(--mono); }
+    .micro { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+
+    /* ---------- fixed HUD frame ---------- */
+    .hud { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+    .hud i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--white); opacity: .85; }
+    .hud i:nth-child(1) { top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); border-top-width: 1.5px; border-left-width: 1.5px; }
+    .hud i:nth-child(2) { top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); border-top-width: 1.5px; border-right-width: 1.5px; }
+    .hud i:nth-child(3) { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .hud i:nth-child(4) { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); border-bottom-width: 1.5px; border-right-width: 1.5px; }
+    .hud .readout { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--grey); text-transform: uppercase; }
+    .hud .readout.l { left: calc(42px + env(safe-area-inset-left, 0px)); }
+    .hud .readout.r { right: calc(42px + env(safe-area-inset-right, 0px)); font-variant-numeric: tabular-nums; }
+    .hud .rail { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); top: 50%; height: 30vh; width: 1px; transform: translateY(-50%); background: var(--line); }
+    .hud .rail b { position: absolute; left: -3px; width: 7px; height: 2px; background: var(--white); top: 0; }
+
+    /* ---------- nav ---------- */
+    nav.top {
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+      background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
+    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+    nav.top .mark { font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
+    nav.top ul { list-style: none; display: flex; gap: 22px; }
+    nav.top a.nl { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); text-decoration: none; }
+    nav.top a.nl:hover, nav.top a.nl.on { color: var(--white); }
+    nav.top a.nl.on::before { content: "> "; }
+    @media (max-width: 720px) { nav.top li:not(.keep) { display: none; } }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; padding-block: 56px 0; }
+    .hero .wrap { position: relative; z-index: 2; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .barcode { height: 14px; width: 92px; flex: none;
+      background: repeating-linear-gradient(90deg, var(--white) 0 2px, transparent 2px 4px, var(--white) 4px 5px, transparent 5px 8px, var(--white) 8px 11px, transparent 11px 12px); }
+    h1 {
+      font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .9;
+      font-size: clamp(54px, 13vw, 156px); margin-top: 48px;
+    }
+    .role-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 22px; }
+    .role { font-weight: 400; font-size: clamp(24px, 4.2vw, 44px); letter-spacing: -.02em; line-height: 1.1; }
+    .role-line .micro { white-space: nowrap; }
+    .ruler { height: 12px; margin-top: 36px; border-bottom: 1px solid var(--white);
+      background:
+        repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 50px) bottom / 100% 12px no-repeat,
+        repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 10px) bottom / 100% 6px no-repeat; }
+    .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .hero-meta div { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta b { font-family: var(--mono); font-weight: 400; font-size: 14px; }
+    @media (max-width: 620px) { .hero-meta { grid-template-columns: 1fr 1fr; } .hero-meta div:last-child { grid-column: 1 / -1; } }
+
+    .terrain-box { position: relative; margin-top: 24px; height: clamp(240px, 42vw, 420px); overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+              mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%); }
+    #ascii { position: absolute; inset: 0; font-family: var(--mono); font-size: 11px; line-height: 11px; letter-spacing: 0;
+      color: var(--white); white-space: pre; user-select: none; }
+    .scan-label { position: absolute; z-index: 2; top: 18%; right: var(--gutter-r); text-align: right; }
+    .scroll-hint { display: flex; justify-content: center; padding-block: 12px 40px; }
+    .scroll-hint span { animation: nudge 1.8s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: translateY(5px); } }
+
+    /* ---------- sections ---------- */
+    section.sec { padding-block: 96px 24px; scroll-margin-top: 56px; }
+    .sec-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 24px; align-items: end;
+      border-bottom: 1px solid var(--white); padding-bottom: 14px; margin-bottom: 36px; }
+    .sec-head h2 { font-weight: 700; text-transform: uppercase; letter-spacing: -.03em; line-height: .95;
+      font-size: clamp(34px, 6vw, 64px); text-wrap: balance; }
+    @media (max-width: 620px) { .sec-head { grid-template-columns: 1fr; } }
+
+    .about { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+    .about p.lead { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35; letter-spacing: -.01em; max-width: 30em; }
+    .about p.lead + p { color: var(--grey); margin-top: 18px; max-width: 40em; }
+    .about p.lead + p b { color: var(--white); font-weight: 500; }
+    @media (max-width: 620px) { .about { grid-template-columns: 1fr; } .about > .micro { display: none; } }
+
+    /* experience */
+    ol.timeline { list-style: none; }
+    ol.timeline > li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 24px; padding-block: 26px; border-bottom: 1px solid var(--line); position: relative; }
+    ol.timeline .when { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--grey); line-height: 1.6; font-variant-numeric: tabular-nums; }
+    ol.timeline .when b { display: block; color: var(--white); font-weight: 700; }
+    ol.timeline h3 { font-size: 22px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+    ol.timeline .org { font-family: var(--mono); font-size: 13px; color: var(--grey); margin-top: 4px; }
+    ol.timeline p.desc { margin-top: 12px; max-width: 62ch; color: #C9C9CC; }
+    ol.timeline .now { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; vertical-align: middle; }
+    ol.timeline .now::before { content: ""; width: 7px; height: 7px; background: var(--white); animation: blink 1.4s steps(2, start) infinite; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tags span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--dim); padding: 3px 7px; color: var(--grey); }
+    .earlier { margin-top: 28px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+    .earlier ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--grey); }
+    .earlier ul b { color: var(--white); font-weight: 400; }
+    @media (max-width: 620px) { ol.timeline > li, .earlier { grid-template-columns: 1fr; } }
+
+    /* projects */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+    article.proj { position: relative; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-width: 0;
+      transition: border-color .2s ease; }
+    article.proj:hover, article.proj:focus-within { border-color: var(--white); }
+    article.proj::before, article.proj::after { content: ""; position: absolute; width: 12px; height: 12px; border: 0 solid var(--white); }
+    article.proj::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+    article.proj::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+    .proj .viz { height: 150px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .proj .viz pre { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 10px; line-height: 10px; color: var(--white); }
+    .proj .viz .id { position: absolute; top: 10px; left: 12px; }
+    .proj .viz .badge { position: absolute; top: 9px; right: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; background: var(--white); color: var(--bg); padding: 2px 6px; font-weight: 700; }
+    .proj .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .proj h3 { font-size: 20px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+    .proj p { color: #C9C9CC; font-size: 15px; }
+    .proj dl { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 10px; font-family: var(--mono); font-size: 12px; margin-top: 4px; }
+    .proj dt { color: var(--grey); letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+    .proj .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+    a.btn { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+      border: 1px solid var(--white); padding: 7px 10px; transition: background .15s ease, color .15s ease; }
+    a.btn:hover, a.btn:focus-visible { background: var(--white); color: var(--bg); }
+
+    /* awards */
+    ul.awards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+    ul.awards li { border-top: 2px solid var(--white); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    ul.awards .place { font-weight: 700; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.05; }
+    ul.awards p { color: #C9C9CC; font-size: 15px; }
+
+    /* stack */
+    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 8px 48px; }
+    .bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding-block: 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+    .bar .k { color: var(--white); }
+    .bar .meter { color: var(--white); white-space: pre; overflow: hidden; letter-spacing: .02em; }
+    .bar .meter em { color: var(--dim); font-style: normal; }
+    .bar .n { color: var(--grey); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stack-note { margin-top: 14px; }
+
+    /* education */
+    .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+    .edu div { border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .edu h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+    .edu p { color: var(--grey); font-family: var(--mono); font-size: 13px; }
+
+    /* contact */
+    .contact { padding-block: 120px 120px; }
+    .contact .big { font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .92; font-size: clamp(44px, 10vw, 128px); }
+    .contact .mail { display: inline-block; margin-top: 26px; font-family: var(--mono); font-size: clamp(16px, 2.6vw, 26px); text-decoration: none; border-bottom: 1px solid var(--white); }
+    .contact .mail:hover { background: var(--white); color: var(--bg); }
+    .contact .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    footer.foot { border-top: 1px solid var(--line); padding-block: 20px 56px; }
+    footer.foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* ---------- motion ---------- */
+    @keyframes blink { to { visibility: hidden; } }
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .draw { transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.7,0,.2,1); }
+    .js .draw.in { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal, .js .draw { opacity: 1; transform: none; transition: none; }
+      .scroll-hint span, ol.timeline .now::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+    <div class="rail"><b id="railPip"></b></div>
+    <span class="readout l" id="secReadout">SEC.00 // INIT</span>
+    <span class="readout r" id="scrollReadout">SCROLL 000%</span>
+  </div>
+
+  <nav class="top" aria-label="Sections">
+    <div class="wrap">
+      <a class="mark" href="#top" aria-label="Jordi Alfonso, back to top">JA</a>
+      <ul>
+        <li><a class="nl" href="#about">About</a></li>
+        <li><a class="nl" href="#experience">Experience</a></li>
+        <li><a class="nl" href="#projects">Projects</a></li>
+        <li><a class="nl" href="#awards">Awards</a></li>
+        <li class="keep"><a class="nl" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top" data-sec="00" data-label="INIT">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="micro">ID // PORTFOLIO.XR</span>
+        <span class="barcode" aria-hidden="true"></span>
+      </div>
+      <h1 data-scramble>Jordi Alfonso</h1>
+      <div class="role-line">
+        <p class="role" data-scramble>XR Software Engineer</p>
+        <span class="micro">AR · VR · MR — Unity / Unreal</span>
+      </div>
+      <div class="ruler draw" aria-hidden="true"></div>
+      <div class="hero-meta">
+        <div><span class="micro">Base</span><b>Barcelona, ES</b></div>
+        <div><span class="micro">Now</span><b>XR Engineer @ VRAIn</b></div>
+        <div><span class="micro">Status</span><b>Open to connect</b></div>
+      </div>
+    </div>
+    <div class="terrain-box" aria-hidden="true">
+      <pre id="ascii"></pre>
+      <div class="scan-label micro">TERRAIN.SCAN<br><span id="frameCount">FRAME 000000</span></div>
+    </div>
+    <div class="scroll-hint micro"><span>Scroll ↓</span></div>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section class="sec" id="about" data-sec="01" data-label="ABOUT">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="micro">SEC.01</span><h2 data-scramble>About</h2></div>
+        <div class="about reveal">
+          <span class="micro">// Summary</span>
+          <div>
+            <p class="lead">I build augmented and virtual reality software, much of it for medicine: tools that let clinicians see inside the heart and plan a procedure before touching a patient.</p>
+            <p>I work in <b>Unity</b> and <b>Unreal Engine</b>, in <b>C#</b> and <b>C++</b>. I've shipped XR at <b>VirTest</b>, <b>CERN</b>, <b>Volkswagen Group Services</b> and <b>PRODUKTIA</b>, and I now work as an XR Software Engineer at <b>VRAIn</b> while studying a Master's in Computational Biomedical Engineering at Universitat Pompeu Fabra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="sec" id="experience" data-sec="02" data-label="EXPERIENCE">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="micro">SEC.02</span><h2 data-scramble>Experience</h2></div>
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="when"><b>2026 —</b>Present</div>
+            <div>
+              <h3>XR Software Engineer <span class="now micro">Now</span></h3>
+              <p class="org">VRAIn · Part-time · Barcelona, hybrid</p>
+              <div class="tags"><span>Virtual Reality</span><span>C#</span><span>Unity</span></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when"><b>2024 — 2025</b>Sep – Sep</div>
+            <div>
+              <h3>XR Software Engineer</h3>
+              <p class="org">VirTest (Medical Virtual Testing) · Full-time · Barcelona</p>
+              <p class="desc">Continued from my internship as a full-time engineer, developing augmented-reality tools for medical virtual testing.</p>
+              <div class="tags"><span>Augmented Reality</span><span>C#</span><span>Unity</span><span>Medical</span></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when"><b>2023 — 2024</b>Oct – Jul</div>
+            <div>
+              <h3>XR Software Engineer Intern</h3>
+              <p class="org">VirTest (Medical Virtual Testing) · Internship · Barcelona</p>
+              <p class="desc">Built an AR application for testing Left Atrial Appendage Occlusion: a procedure that places a device inside the heart's left atrium to prevent strokes. In the app you visualise the atrium, choose an entry point and insert the device.</p>
+              <div class="tags"><span>Augmented Reality</span><span>C#</span><span>Unity</span><span>Cardiology</span></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when"><b>2023</b>Jul – Sep</div>
+            <div>
+              <h3>Summer Student</h3>
+              <p class="org">CERN · Geneva, Switzerland</p>
+              <p class="desc">Worked on the Interactive Table Screen, a Unity mixed-reality table: place real objects on it to get their information, or solve a puzzle by putting the right objects in the right spots. I added multiple-object identification and pulled object data from external sources. I also built a new website for CERN's Heritage Collection on top of the CERN Document Server API.</p>
+              <div class="tags"><span>Mixed Reality</span><span>Unity</span><span>C#</span><span>JavaScript</span></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when"><b>2023</b>Mar – Jun</div>
+            <div>
+              <h3>XR Software Engineer</h3>
+              <p class="org">Volkswagen Group Services Barcelona · Internship</p>
+              <div class="tags"><span>Unreal Engine</span><span>C++</span><span>C#</span><span>XR</span></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="when"><b>2022 — 2023</b>Jul – Feb</div>
+            <div>
+              <h3>Virtual Reality Developer</h3>
+              <p class="org">PRODUKTIA · Part-time · Barcelona</p>
+              <p class="desc">Built VR projects for several client companies and features for a multiplayer app.</p>
+              <div class="tags"><span>VR</span><span>C#</span><span>Multiplayer</span><span>AWS</span></div>
+            </div>
+          </li>
+        </ol>
+        <div class="earlier reveal">
+          <span class="micro">// Earlier</span>
+          <ul>
+            <li><b>President</b>, UPCoders: student hackathon teams · 2021–2022</li>
+            <li><b>Full Stack Developer</b>, Discoverfy.io: React + Strapi · 2021–2022</li>
+            <li><b>PHP Developer</b>, IThinkUPC: Moodle platform · 2021</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="sec" id="projects" data-sec="03" data-label="PROJECTS">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="micro">SEC.03</span><h2 data-scramble>Projects</h2></div>
+        <div class="grid">
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.01</span><pre data-shape="ico"></pre></div>
+            <div class="body">
+              <h3>ARIDAA Training</h3>
+              <p>AR app to explore the heart's left atrium and get a recommended size for the occlusion device that prevents strokes.</p>
+              <dl><dt>Type</dt><dd>Augmented Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Field</dt><dd>Cardiology</dd></dl>
+              <div class="links"><a class="btn" href="https://github.com/jordialfonsop/ARIDAA-Training" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.02</span><span class="badge">CERN</span><pre data-shape="cube"></pre></div>
+            <div class="body">
+              <h3>Interactive Table Screen</h3>
+              <p>Mixed-reality table at CERN: put physical objects on the screen to identify them and read about them, or play a placement puzzle.</p>
+              <dl><dt>Type</dt><dd>Mixed Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Year</dt><dd>2023</dd></dl>
+              <div class="links"><a class="btn" href="https://repository.cern/records/bmke2-k5w47/preview/Summer_Report_Jordi_Alfonso_Poza.pdf" target="_blank" rel="noopener">Report ↗</a></div>
+            </div>
+          </article>
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.03</span><span class="badge">3rd · HackUPC</span><pre data-shape="pyramid"></pre></div>
+            <div class="body">
+              <h3>Castle Quest: The Search for the Treasure</h3>
+              <p>VR escape room built in a weekend at HackUPC 2023, where it took third place.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Event</dt><dd>HackUPC 2023</dd></dl>
+              <div class="links">
+                <a class="btn" href="https://jordialfonsop.itch.io/castle-quest-the-search-for-the-treasure" target="_blank" rel="noopener">itch.io ↗</a>
+                <a class="btn" href="https://devpost.com/software/castle-quest-the-search-for-the-treassure" target="_blank" rel="noopener">Devpost ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.04</span><span class="badge">Winner · HP</span><pre data-shape="octa"></pre></div>
+            <div class="body">
+              <h3>VR Collaborator</h3>
+              <p>Multi-user VR space for meeting other people, the winning entry of HP's coding challenge at HackUPC 2022.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Event</dt><dd>HackUPC 2022</dd></dl>
+              <div class="links"><a class="btn" href="https://devpost.com/software/vr-collaborator" target="_blank" rel="noopener">Devpost ↗</a></div>
+            </div>
+          </article>
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.05</span><pre data-shape="prism"></pre></div>
+            <div class="body">
+              <h3>Architecture Explorer</h3>
+              <p>VR walkthrough in Unreal Engine showing teleport and climbing locomotion that I built from scratch.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unreal Engine</dd><dt>Focus</dt><dd>Locomotion</dd></dl>
+              <div class="links"><a class="btn" href="https://github.com/jordialfonsop/ArchitectureExplorer" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.06</span><pre data-shape="torus"></pre></div>
+            <div class="body">
+              <h3>Light Painter</h3>
+              <p>VR painting game set on a relaxing island.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Genre</dt><dd>Creative</dd></dl>
+              <div class="links"><a class="btn" href="https://jordialfonsop.itch.io/light-painter" target="_blank" rel="noopener">itch.io ↗</a></div>
+            </div>
+          </article>
+          <article class="proj reveal">
+            <div class="viz"><span class="id micro">P.07</span><pre data-shape="tetra"></pre></div>
+            <div class="body">
+              <h3>COIN</h3>
+              <p>VR experience created in Unity for a university project.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd></dl>
+              <div class="links"><a class="btn" href="https://github.com/jordialfonsop/COIN" target="_blank" rel="noopener">GitHub ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="sec" id="awards" data-sec="04" data-label="AWARDS">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="micro">SEC.04</span><h2 data-scramble>Awards</h2></div>
+        <ul class="awards">
+          <li class="reveal"><span class="micro">Nov 2025 · SensAI Hackacademy</span><span class="place">Runner-up</span><p>Hand Tracking category, SensAI Hack Barcelona 2025.</p></li>
+          <li class="reveal"><span class="micro">May 2023 · HackUPC</span><span class="place">3rd place</span><p>HackUPC 2023 with Castle Quest, a VR escape room.</p></li>
+          <li class="reveal"><span class="micro">May 2022 · HP</span><span class="place">Winner</span><p>HP Coding Challenge at HackUPC 2022 with VR Collaborator.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="sec" id="stack" data-sec="05" data-label="STACK">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="micro">SEC.05</span><h2 data-scramble>Stack</h2></div>
+        <div class="stack reveal" id="stackBars">
+          <!-- n = number of roles on LinkedIn where the skill was used -->
+          <div class="bar" data-n="6"><span class="k">Unity</span><span class="meter"></span><span class="n">6 roles</span></div>
+          <div class="bar" data-n="6"><span class="k">C#</span><span class="meter"></span><span class="n">6 roles</span></div>
+          <div class="bar" data-n="5"><span class="k">Virtual Reality</span><span class="meter"></span><span class="n">5 roles</span></div>
+          <div class="bar" data-n="5"><span class="k">Augmented Reality</span><span class="meter"></span><span class="n">5 roles</span></div>
+          <div class="bar" data-n="5"><span class="k">Mixed Reality</span><span class="meter"></span><span class="n">5 roles</span></div>
+          <div class="bar" data-n="1"><span class="k">Unreal Engine</span><span class="meter"></span><span class="n">1 role</span></div>
+          <div class="bar" data-n="1"><span class="k">C++</span><span class="meter"></span><span class="n">1 role</span></div>
+          <div class="bar" data-n="0"><span class="k">Blender / 3D</span><span class="meter"></span><span class="n">Courses</span></div>
+        </div>
+        <p class="micro stack-note reveal">Bar = number of roles where I used it professionally.</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="sec" id="education" data-sec="06" data-label="EDUCATION">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="micro">SEC.06</span><h2 data-scramble>Education</h2></div>
+        <div class="edu">
+          <div class="reveal"><span class="micro">2025 — 2027</span><h3>MSc Computational Biomedical Engineering</h3><p>Universitat Pompeu Fabra</p></div>
+          <div class="reveal"><span class="micro">2019 — 2025</span><h3>BEng Computer Engineering</h3><p>Universitat Pompeu Fabra</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec contact" id="contact" data-sec="07" data-label="CONTACT">
+      <div class="wrap">
+        <span class="micro reveal">SEC.07 // Open channel</span>
+        <p class="big reveal" data-scramble>Let's build<br>in XR.</p>
+        <a class="mail reveal" href="mailto:jordialfonsop@gmail.com">jordialfonsop@gmail.com</a>
+        <div class="row reveal">
+          <a class="btn" href="https://www.linkedin.com/in/jordi-alfonso-poza/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/jordialfonsop" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://jordialfonsop.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
+          <a class="btn" href="../">All links ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="micro">© 2026 Jordi Alfonso</span>
+      <span class="micro">Barcelona · 41.39°N 2.17°E</span>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('js');
+    const GLYPHS = '!<>-_\\/[]{}=+*^?#%&@$01';
+
+    /* ---------- text scramble ---------- */
+    function scramble(el) {
+      if (reduce || el.dataset.done) return;
+      el.dataset.done = '1';
+      const html = el.innerHTML;
+      const parts = html.split(/(<br\s*\/?>)/i);
+      const finals = parts.map(p => /^<br/i.test(p) ? null : p.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'"));
+      const total = finals.reduce((n, s) => n + (s ? s.length : 0), 0);
+      const start = performance.now(), dur = 500 + total * 18;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / dur);
+        let i = 0;
+        el.innerHTML = finals.map((s, k) => {
+          if (s === null) return parts[k];
+          return [...s].map(ch => {
+            const at = (i++) / total;
+            if (ch === ' ' || t >= at + 0.25) return ch;
+            if (t < at) return '<span style="opacity:.25">' + GLYPHS[(Math.random() * GLYPHS.length) | 0] + '</span>';
+            return GLYPHS[(Math.random() * GLYPHS.length) | 0];
+          }).join('');
+        }).join('');
+        if (t < 1) requestAnimationFrame(frame); else el.innerHTML = html;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ---------- ASCII meters ---------- */
+    function fillMeters(animate) {
+      document.querySelectorAll('#stackBars .bar').forEach((b, idx) => {
+        const n = +b.dataset.n, cells = 18, on = Math.round(n / 6 * cells), m = b.querySelector('.meter');
+        const paint = k => { m.innerHTML = '[' + '#'.repeat(k) + '<em>' + '·'.repeat(cells - k) + '</em>]'; };
+        if (!animate) return paint(on);
+        let k = 0; paint(0);
+        setTimeout(function step() { paint(k); if (k++ < on) setTimeout(step, 35); }, idx * 90);
+      });
+    }
+    fillMeters(false);
+
+    /* ---------- scroll reveals ---------- */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-scramble]').forEach(scramble);
+        if (e.target.matches('[data-scramble]')) scramble(e.target);
+        if (e.target.id === 'stackBars') fillMeters(!reduce);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal, .draw').forEach(el => io.observe(el));
+    document.querySelectorAll('.hero [data-scramble]').forEach(scramble);
+
+    /* ---------- HUD readouts ---------- */
+    const secs = [...document.querySelectorAll('[data-sec]')];
+    const navLinks = [...document.querySelectorAll('nav.top a.nl')];
+    const secOut = document.getElementById('secReadout'), scrOut = document.getElementById('scrollReadout'), pip = document.getElementById('railPip');
+    function hud() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? Math.min(1, scrollY / max) : 0;
+      scrOut.textContent = 'SCROLL ' + String(Math.round(pct * 100)).padStart(3, '0') + '%';
+      pip.style.top = (pct * 100) + '%';
+      let cur = secs[0];
+      for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s;
+      secOut.textContent = 'SEC.' + cur.dataset.sec + ' // ' + cur.dataset.label;
+      navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+    }
+    addEventListener('scroll', hud, { passive: true }); addEventListener('resize', hud); hud();
+
+    /* ---------- ASCII terrain flythrough (hero) ---------- */
+    const pre = document.getElementById('ascii'), fc = document.getElementById('frameCount');
+    const RAMP = '@%#*+=-:. ';
+    let cols = 0, rows = 0, cw = 6.6, ch = 11;
+    function measure() {
+      const probe = document.createElement('span'); probe.textContent = 'MMMMMMMMMM';
+      pre.appendChild(probe); cw = probe.getBoundingClientRect().width / 10 || 6.6; probe.remove();
+      cols = Math.ceil(pre.clientWidth / cw) + 1; rows = Math.ceil(pre.clientHeight / ch);
+    }
+    const H = (x, z) => 0.55 + 0.32 * Math.sin(x * 0.9 + z * 0.35) + 0.22 * Math.sin(x * 2.1 - z * 0.8 + 1.3)
+      + 0.12 * Math.sin(x * 4.3 + z * 1.9) + 0.35 * Math.max(0, Math.sin(x * 0.45 - z * 0.22 + 2.0)) ** 3;
+    // Ridge lines: one ASCII polyline per depth slice, near to far, with occlusion.
+    function terrainFrame(t) {
+      const grid = Array.from({ length: rows }, () => Array(cols).fill(' '));
+      const horizon = rows * 0.18, camH = 2.1, f = rows * 0.9, dz = 0.55, zMax = 16;
+      const ymax = new Array(cols).fill(rows);
+      const off = t % dz;
+      for (let z = 1.0 + dz - off; z < zMax; z += dz) {
+        const depth = (z - 1) / (zMax - 1);
+        const ys = new Array(cols);
+        for (let c = 0; c < cols; c++) {
+          const wx = (c / cols - 0.5) * 2.6 * z;
+          ys[c] = horizon + (camH - 1.05 * H(wx, z + t)) / z * f;
+        }
+        const put = (y, c, ch) => { if (y >= 0 && y < rows && y < ymax[c] && grid[y][c] === ' ') grid[y][c] = ch; };
+        for (let c = 0; c < cols; c++) {
+          const y = Math.round(ys[c]), yp = c ? Math.round(ys[c - 1]) : y;
+          const d = (ys[Math.min(cols - 1, c + 1)] - ys[Math.max(0, c - 1)]) / 2;
+          let ch;
+          if (depth > 0.72) ch = '.';
+          else if (depth > 0.5) ch = Math.abs(d) < 0.45 ? '-' : ':';
+          else ch = Math.abs(d) < 0.35 ? (depth < 0.18 ? '=' : '-') : d < 0 ? '/' : '\\';
+          put(y, c, ch);
+          if (depth <= 0.72 && Math.abs(y - yp) > 1) {  // join steep steps so ridges stay continuous
+            const step = y < yp ? -1 : 1, mid = depth > 0.5 ? ':' : (y < yp ? '/' : '\\');
+            for (let r = yp + step; r !== y; r += step) put(r, c, Math.abs(y - yp) > 3 ? '|' : mid);
+          }
+        }
+        for (let c = 0; c < cols; c++) ymax[c] = Math.min(ymax[c], Math.round(ys[c]));
+      }
+      pre.textContent = grid.map(r => r.join('')).join('\n');
+    }
+    let t0 = performance.now(), frame = 0, heroVisible = true;
+    new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe(pre.parentElement);
+    measure(); addEventListener('resize', measure);
+    function loop(now) {
+      if (heroVisible) {
+        terrainFrame(reduce ? 0 : (now - t0) / 1000 * 0.9);
+        fc.textContent = 'FRAME ' + String(frame++).padStart(6, '0');
+      }
+      if (!reduce) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    /* ---------- ASCII wireframes (project cards) ---------- */
+    const SHAPES = (() => {
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const ico = [[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]];
+      const edgesByDist = (v, d) => { const e = []; for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) { const L = Math.hypot(...v[i].map((a, k) => a - v[j][k])); if (Math.abs(L - d) < 0.01) e.push([i, j]); } return e; };
+      const cube = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) cube.push([x, y, z]);
+      const octa = [[1.5, 0, 0], [-1.5, 0, 0], [0, 1.5, 0], [0, -1.5, 0], [0, 0, 1.5], [0, 0, -1.5]];
+      const tetra = [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map(p => p.map(a => a * 1.1));
+      const pyr = [[0, -1.5, 0], [-1.2, 1, -1.2], [1.2, 1, -1.2], [1.2, 1, 1.2], [-1.2, 1, 1.2]];
+      const prism = []; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; prism.push([Math.cos(a) * 1.3, -1.1, Math.sin(a) * 1.3], [Math.cos(a) * 1.3, 1.1, Math.sin(a) * 1.3]); }
+      const prismE = []; for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; prismE.push([2 * i, 2 * j], [2 * i + 1, 2 * j + 1], [2 * i, 2 * i + 1]); }
+      const tor = [], torE = [], R = 1.2, r = 0.45, U = 12, V = 6;
+      for (let i = 0; i < U; i++) for (let j = 0; j < V; j++) { const a = i / U * Math.PI * 2, b = j / V * Math.PI * 2; tor.push([(R + r * Math.cos(b)) * Math.cos(a), r * Math.sin(b), (R + r * Math.cos(b)) * Math.sin(a)]); torE.push([i * V + j, ((i + 1) % U) * V + j], [i * V + j, i * V + (j + 1) % V]); }
+      return {
+        ico: [ico.map(p => p.map(a => a * 0.85)), edgesByDist(ico, 2)],
+        cube: [cube, edgesByDist(cube, 2)],
+        octa: [octa, edgesByDist(octa, Math.hypot(1.5, 1.5))],
+        tetra: [tetra, edgesByDist(tetra, Math.hypot(2.2, 2.2))],
+        pyramid: [pyr, [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [2, 3], [3, 4], [4, 1]]],
+        prism: [prism, prismE],
+        torus: [tor, torE],
+      };
+    })();
+    const W = 46, Hh = 15;
+    function wire(pre, shape, t, hot) {
+      const [verts, edges] = SHAPES[shape];
+      const g = Array.from({ length: Hh }, () => Array(W).fill(' '));
+      const ay = t * (hot ? 1.6 : 0.6), ax = 0.5 + Math.sin(t * 0.4) * 0.25;
+      const P = verts.map(([x, y, z]) => {
+        let X = x * Math.cos(ay) - z * Math.sin(ay), Z = x * Math.sin(ay) + z * Math.cos(ay);
+        let Y = y * Math.cos(ax) - Z * Math.sin(ax); Z = y * Math.sin(ax) + Z * Math.cos(ax);
+        const s = 4 / (Z + 5.5);
+        return [Math.round(W / 2 + X * s * 11), Math.round(Hh / 2 + Y * s * 5.2)];
+      });
+      for (const [i, j] of edges) {
+        let [x0, y0] = P[i]; const [x1, y1] = P[j];
+        const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+        const sl = (y1 - y0) / ((x1 - x0) || 0.001) * 2.1;
+        const c = Math.abs(sl) < 0.4 ? '-' : Math.abs(sl) > 2.5 ? '|' : (sl > 0 ? '\\' : '/');
+        let err = dx + dy;
+        for (let n = 0; n < 200; n++) {
+          if (y0 >= 0 && y0 < Hh && x0 >= 0 && x0 < W && g[y0][x0] === ' ') g[y0][x0] = c;
+          if (x0 === x1 && y0 === y1) break;
+          const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; }
+        }
+      }
+      for (const [x, y] of P) if (y >= 0 && y < Hh && x >= 0 && x < W) g[y][x] = '+';
+      pre.textContent = g.map(r => r.join('')).join('\n');
+    }
+    const cards = [...document.querySelectorAll('.proj pre[data-shape]')].map((pre, i) => {
+      const card = pre.closest('.proj'); const o = { pre, shape: pre.dataset.shape, vis: false, hot: false, phase: i * 1.7 };
+      card.addEventListener('mouseenter', () => o.hot = true); card.addEventListener('mouseleave', () => o.hot = false);
+      card.addEventListener('focusin', () => o.hot = true); card.addEventListener('focusout', () => o.hot = false);
+      wire(pre, o.shape, o.phase, false);
+      return o;
+    });
+    const vio = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(c => c.pre === e.target); if (c) c.vis = e.isIntersecting; }));
+    cards.forEach(c => vio.observe(c.pre));
+    if (!reduce) {
+      let last = performance.now();
+      (function spin(now) {
+        const dt = (now - last) / 1000; last = now;
+        cards.forEach(c => { if (c.vis) { c.phase += dt * (c.hot ? 2.2 : 1); wire(c.pre, c.shape, c.phase, c.hot); } });
+        requestAnimationFrame(spin);
+      })(last);
+    }
+  })();
+  </script>
+</body>
+</html>
