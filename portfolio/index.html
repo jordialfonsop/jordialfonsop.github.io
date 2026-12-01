@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jordi Alfonso — XR Software Engineer</title>
+  <title>Jordi Alfonso — XR Software Engineer · Freelance</title>
   <meta name="description" content="Jordi Alfonso, XR Software Engineer in Barcelona. Virtual, augmented and mixed reality applications in Unity and Unreal Engine for healthcare, automotive, research, architecture and games.">
   <meta name="theme-color" content="#0C0C0D">
   <meta property="og:title" content="Jordi Alfonso — XR Software Engineer">
@@ -83,6 +83,11 @@
     .role-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 22px; }
     .role { font-weight: 400; font-size: clamp(24px, 4.2vw, 44px); letter-spacing: -.02em; line-height: 1.1; }
     .role-line .micro { white-space: nowrap; }
+    a.avail { display: inline-flex; align-items: center; gap: 9px; align-self: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--bg); background: var(--white); padding: 6px 10px; text-decoration: none; white-space: nowrap; }
+    a.avail::before { content: ""; width: 7px; height: 7px; background: var(--bg); animation: blink 1.4s steps(2, start) infinite; }
+    a.avail:hover, a.avail:focus-visible { background: var(--bg); color: var(--white); outline: 1px solid var(--white); }
+    a.avail:hover::before { background: var(--white); }
     .ruler { height: 12px; margin-top: 36px; border-bottom: 1px solid var(--white);
       background:
         repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 50px) bottom / 100% 12px no-repeat,
@@ -170,6 +175,8 @@
     a.btn { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
       border: 1px solid var(--white); padding: 7px 10px; transition: background .15s ease, color .15s ease; }
     a.btn:hover, a.btn:focus-visible { background: var(--white); color: var(--bg); }
+    a.btn.primary { background: var(--white); color: var(--bg); }
+    a.btn.primary:hover, a.btn.primary:focus-visible { background: transparent; color: var(--white); }
 
     /* awards */
     ul.awards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
@@ -208,6 +215,37 @@
     .contact .mail { display: inline-block; margin-top: 26px; font-family: var(--mono); font-size: clamp(16px, 2.6vw, 26px); text-decoration: none; border-bottom: 1px solid var(--white); }
     .contact .mail:hover { background: var(--white); color: var(--bg); }
     .contact .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px 56px; align-items: start; }
+    .contact-grid .big { font-size: clamp(44px, 7.4vw, 104px); }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+    .contact .free { margin-top: 26px; max-width: 34em; font-size: clamp(17px, 1.8vw, 20px); color: #C9C9CC; }
+    .contact .free b { color: var(--white); }
+    .avail-dot { display: inline-block; width: 8px; height: 8px; background: var(--white); margin-right: 10px; vertical-align: middle; animation: blink 1.4s steps(2, start) infinite; }
+
+    form.msg { position: relative; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    form.msg::before, form.msg::after { content: ""; position: absolute; width: 12px; height: 12px; border: 0 solid var(--white); }
+    form.msg::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+    form.msg::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+    .msg-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+    #txState { color: var(--white); }
+    form.msg label { display: flex; flex-direction: column; gap: 6px; }
+    form.msg input, form.msg textarea, form.msg select {
+      font: 16px/1.4 var(--mono); color: var(--white); background: transparent; border: 0; border-bottom: 1px solid var(--dim);
+      padding: 6px 0 8px; border-radius: 0; width: 100%; transition: border-color .15s ease; }
+    form.msg select { appearance: none; cursor: pointer;
+      background: linear-gradient(45deg, transparent 50%, var(--grey) 50%) right 6px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--grey) 50%) right 0 center / 6px 6px no-repeat; }
+    form.msg select option { background: var(--panel); color: var(--white); }
+    form.msg textarea { resize: vertical; min-height: 120px; }
+    form.msg input:focus, form.msg textarea:focus, form.msg select:focus { outline: none; border-bottom-color: var(--white); }
+    form.msg [aria-invalid="true"] { border-bottom-color: var(--white); border-bottom-style: dashed; }
+    form.msg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .msg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+    form.msg button.btn { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+      background: var(--white); color: var(--bg); border: 1px solid var(--white); padding: 10px 14px; }
+    form.msg button.btn:hover, form.msg button.btn:focus-visible { background: var(--bg); color: var(--white); }
+    form.msg button.btn:disabled { opacity: .5; cursor: wait; }
+    #txMsg { flex: 1 1 200px; color: var(--white); letter-spacing: .08em; }
+    #txMsg a { color: var(--white); }
     footer.foot { border-top: 1px solid var(--line); padding-block: 20px 56px; }
     footer.foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -220,7 +258,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal, .js .draw { opacity: 1; transform: none; transition: none; }
-      .scroll-hint span, ol.timeline .now::before { animation: none; }
+      .scroll-hint span, ol.timeline .now::before, a.avail::before, .avail-dot { animation: none; }
     }
   </style>
 </head>
@@ -256,12 +294,13 @@
       <div class="role-line">
         <p class="role" data-scramble>XR Software Engineer</p>
         <span class="micro">AR · VR · MR — Unity / Unreal</span>
+        <a class="avail" href="#contact">Available for freelance</a>
       </div>
       <div class="ruler draw" aria-hidden="true"></div>
       <div class="hero-meta">
         <div><span class="micro">Base</span><b>Barcelona, ES</b></div>
         <div><span class="micro">Now</span><b>XR Engineer @ VRAIn</b></div>
-        <div><span class="micro">Status</span><b>Open to connect</b></div>
+        <div><span class="micro">Status</span><b>Open to freelance</b></div>
       </div>
     </div>
     <div class="terrain-box" aria-hidden="true">
@@ -280,7 +319,7 @@
           <span class="micro">// Summary</span>
           <div>
             <p class="lead">I build virtual, augmented and mixed reality applications for industries that each need XR for a different reason: healthcare, automotive, scientific research, architecture and games.</p>
-            <p>Each sector asks something different of the headset. Healthcare needs precision, a research exhibit needs an interface visitors understand in seconds, and a game needs objects that feel right in the hand. I cover the whole build in <b>Unity</b> and <b>Unreal Engine</b>, in <b>C#</b> and <b>C++</b>: interaction, locomotion, multi-user networking and passthrough mixed reality. Today I'm an XR Software Engineer at <b>VRAIn</b> while studying a Master's in Computational Biomedical Engineering at Universitat Pompeu Fabra.</p>
+            <p>Each sector asks something different of the headset. Healthcare needs precision, a research exhibit needs an interface visitors understand in seconds, and a game needs objects that feel right in the hand. I cover the whole build in <b>Unity</b> and <b>Unreal Engine</b>, in <b>C#</b> and <b>C++</b>: interaction, locomotion, multi-user networking and passthrough mixed reality.</p>
           </div>
         </div>
         <ol class="sectors reveal" aria-label="Industries">
@@ -355,7 +394,6 @@
         <div class="earlier reveal">
           <span class="micro">// Earlier</span>
           <ul>
-            <li><b>President</b>, UPCoders: student hackathon teams · 2021–2022</li>
             <li><b>Full Stack Developer</b>, Discoverfy.io: React + Strapi · 2021–2022</li>
             <li><b>PHP Developer</b>, IThinkUPC: Moodle platform · 2021</li>
           </ul>
@@ -374,7 +412,10 @@
               <h3>ARIDAA Training</h3>
               <p>Passthrough app for Meta Quest to explore the heart's left atrium and get a recommended size for the occlusion device that prevents strokes.</p>
               <dl><dt>Type</dt><dd>Augmented Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Device sizing</dd><dt>Sector</dt><dd>Healthcare</dd></dl>
-              <div class="links"><a class="btn" href="https://github.com/jordialfonsop/ARIDAA-Training" target="_blank" rel="noopener">GitHub ↗</a></div>
+              <div class="links">
+                <a class="btn primary" href="https://drive.google.com/file/d/1CGIPr5hnB2vx3bGXr8dNmEEz97Kc4Jsm/view?usp=sharing" target="_blank" rel="noopener">▶ Demo video ↗</a>
+                <a class="btn" href="https://github.com/jordialfonsop/ARIDAA-Training" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
             </div>
           </article>
           <article class="proj reveal">
@@ -436,11 +477,11 @@
             </div>
           </article>
           <article class="proj reveal">
-            <figure class="viz schematic"><span class="tag id">P.07</span><canvas data-scene="coin" aria-hidden="true"></canvas><figcaption class="tag">Schematic // Rotate.cs</figcaption></figure>
+            <figure class="viz schematic"><span class="tag id">P.07</span><canvas data-scene="coin" aria-hidden="true"></canvas><figcaption class="tag">Schematic // Audiovisual</figcaption></figure>
             <div class="body">
               <h3>COIN</h3>
-              <p>University VR game in Unity built on the XR Interaction Toolkit, with custom hands and a coin-collecting game loop.</p>
-              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Hand interaction</dd><dt>Sector</dt><dd>Games</dd></dl>
+              <p>Audiovisual VR experience made in Unity for a university project.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Sound &amp; video</dd><dt>Sector</dt><dd>Audiovisual</dd></dl>
               <div class="links"><a class="btn" href="https://github.com/jordialfonsop/COIN" target="_blank" rel="noopener">GitHub ↗</a></div>
             </div>
           </article>
@@ -513,14 +554,39 @@
     <!-- CONTACT -->
     <section class="sec contact" id="contact" data-sec="07" data-label="CONTACT">
       <div class="wrap">
-        <span class="micro reveal">SEC.07 // Open channel</span>
-        <p class="big reveal" data-scramble>Let's build<br>in XR.</p>
-        <a class="mail reveal" href="mailto:jordialfonsop@gmail.com">jordialfonsop@gmail.com</a>
-        <div class="row reveal">
-          <a class="btn" href="https://www.linkedin.com/in/jordi-alfonso-poza/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn" href="https://github.com/jordialfonsop" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn" href="https://jordialfonsop.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
-          <a class="btn" href="../">All links ↗</a>
+        <div class="contact-grid">
+          <div class="contact-l">
+            <span class="micro reveal">SEC.07 // Open channel</span>
+            <p class="big reveal" data-scramble>Let's build<br>in XR.</p>
+            <p class="free reveal"><span class="avail-dot" aria-hidden="true"></span>Open to <b>freelance</b> work: VR, AR and MR apps in Unity or Unreal Engine, from first prototype to release.</p>
+            <a class="mail reveal" href="mailto:jordialfonsop@gmail.com">jordialfonsop@gmail.com</a>
+            <div class="row reveal">
+              <a class="btn" href="https://www.linkedin.com/in/jordi-alfonso-poza/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn" href="https://github.com/jordialfonsop" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn" href="https://jordialfonsop.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
+              <a class="btn" href="../">All links ↗</a>
+            </div>
+          </div>
+
+          <form class="msg reveal" id="msgForm" novalidate>
+            <div class="msg-head"><span class="micro">TX // New message</span><span class="micro" id="txState">Ready</span></div>
+            <label><span class="micro">Name</span><input name="name" type="text" required autocomplete="name" maxlength="120"></label>
+            <label><span class="micro">Your email</span><input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+            <label><span class="micro">About</span>
+              <select name="topic">
+                <option>Freelance project</option>
+                <option>Job opportunity</option>
+                <option>Collaboration</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label><span class="micro">Message</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg-foot">
+              <button class="btn" type="submit">Send message →</button>
+              <p class="micro" id="txMsg" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -715,6 +781,35 @@
       })(last);
     }
 
+    /* ---------- contact form ---------- */
+    // Messages are relayed to the inbox by FormSubmit (formsubmit.co); the address is already public on this page.
+    (() => {
+      const form = document.getElementById('msgForm'), state = document.getElementById('txState'), msg = document.getElementById('txMsg');
+      const btn = form.querySelector('button'), MAIL = 'jordialfonsop@gmail.com';
+      const fallback = `Or write directly to <a href="mailto:${MAIL}">${MAIL}</a>.`;
+      form.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const bad = [...form.querySelectorAll('[required]')].filter(f => !f.checkValidity());
+        bad.forEach(f => f.setAttribute('aria-invalid', 'true'));
+        if (bad.length) { state.textContent = 'Check fields'; msg.textContent = 'Fill in your name, a valid email and a message.'; bad[0].focus(); return; }
+        const d = Object.fromEntries(new FormData(form));
+        btn.disabled = true; state.textContent = 'Sending…'; msg.textContent = '';
+        try {
+          const r = await fetch('https://formsubmit.co/ajax/' + MAIL, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name: d.name, email: d.email, topic: d.topic, message: d.message,
+              _subject: `Portfolio · ${d.topic} · ${d.name}`, _replyto: d.email, _template: 'table', _captcha: 'false', _honey: d._honey }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
+          form.reset(); state.textContent = 'Sent ✓'; msg.textContent = "Message received. I'll reply to the email you gave.";
+        } catch (err) {
+          state.textContent = 'Not sent'; msg.innerHTML = "Couldn't send the message. " + fallback;
+        } finally { btn.disabled = false; }
+      });
+    })();
+
     /* ---------- project visuals ---------- */
     // Captures: real screenshots, monochrome until hovered, cycling when a project has several.
     document.querySelectorAll('.proj .viz.capture').forEach(fig => {
@@ -850,7 +945,15 @@
         });
         for (let i = 0; i < 24; i++) { const u = i / 24 * Math.PI * 2; poly(ctx, [[Math.cos(u), Math.sin(u), th], [Math.cos(u), Math.sin(u), -th]], c, 0.35); }
         [[0, 0.55], [0.55, 0], [0, -0.55], [-0.55, 0]].forEach(([x, y]) => { const s = 0.1; poly(ctx, [[x - s, y, th], [x + s, y, th]], c, 0.8); poly(ctx, [[x, y - s, th], [x, y + s, th]], c, 0.8); });
-        poly(ctx, circle(40, u => [1.5 * Math.cos(u), -1.3, 1.5 * Math.sin(u)]), { ...c, ay: 0 }, 0.3, true, [2, 4]);
+        // oscilloscope trace under the coin
+        const y0 = h * 0.8, x0 = w * 0.14, x1 = w * 0.86;
+        ctx.globalAlpha = 0.85; ctx.beginPath();
+        for (let x = x0; x <= x1; x += 2) {
+          const u = (x - x0) / (x1 - x0), env = Math.sin(u * Math.PI);
+          const y = y0 + env * 9 * (Math.sin(u * 38 + t * 7) * 0.6 + Math.sin(u * 91 - t * 11) * 0.3 + Math.sin(u * 13 + t * 3) * 0.4);
+          x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.globalAlpha = 1;
         const deg = ((a * 180 / Math.PI) % 360 + 360) % 360;
         label(ctx, w - 12, 12, ['Rotate.cs', 'Y ' + String(Math.round(deg)).padStart(3, '0') + '°'], 'right');
       },
