@@ -241,7 +241,7 @@
       background: var(--white); color: var(--bg); border: 1px solid var(--white); padding: 10px 14px; }
     form.msg button.btn:hover, form.msg button.btn:focus-visible { background: var(--bg); color: var(--white); }
     form.msg button.btn:disabled { opacity: .5; cursor: wait; }
-    #txMsg { flex: 1 1 200px; color: var(--white); letter-spacing: .08em; }
+    #txMsg { flex: 1 1 200px; color: var(--white); letter-spacing: .02em; text-transform: none; font-size: 12px; line-height: 1.5; }
     #txMsg a { color: var(--white); }
     footer.foot { border-top: 1px solid var(--line); padding-block: 20px 56px; }
     footer.foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -772,11 +772,14 @@
     }
 
     /* ---------- contact form ---------- */
-    // Messages are relayed to the inbox by FormSubmit (formsubmit.co); the address is already public on this page.
+    // Messages are relayed to the inbox by a form service. With a Web3Forms access key set, that service is used;
+    // otherwise FormSubmit. If the service fails or takes longer than TIMEOUT, the visitor gets a prefilled
+    // email instead, so the form never hangs.
     (() => {
+      const WEB3FORMS_KEY = '';           // access key from web3forms.com (public by design)
+      const TIMEOUT = 20000;
       const form = document.getElementById('msgForm'), state = document.getElementById('txState'), msg = document.getElementById('txMsg');
       const btn = form.querySelector('button'), MAIL = 'jordialfonsop@gmail.com';
-      const fallback = `Or write directly to <a href="mailto:${MAIL}">${MAIL}</a>.`;
       form.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
       form.addEventListener('submit', async e => {
         e.preventDefault();
@@ -784,19 +787,28 @@
         bad.forEach(f => f.setAttribute('aria-invalid', 'true'));
         if (bad.length) { state.textContent = 'Check fields'; msg.textContent = 'Fill in your name, a valid email and a message.'; bad[0].focus(); return; }
         const d = Object.fromEntries(new FormData(form));
-        btn.disabled = true; state.textContent = 'Sending…'; msg.textContent = '';
+        const subject = `Portfolio · ${d.subject.trim() || 'New message'} · ${d.name}`;
+        const done = () => { form.reset(); state.textContent = 'Sent ✓'; msg.textContent = "Message received. I'll reply to the email you gave."; };
+        if (d._honey) return done();   // bot filled the hidden field
+        btn.disabled = true; msg.textContent = '';
+        let secs = 0; state.textContent = 'Sending…';
+        const tick = setInterval(() => { state.textContent = `Sending… ${++secs}s`; }, 1000);
+        const ac = new AbortController(), timer = setTimeout(() => ac.abort(), TIMEOUT);
+        const req = WEB3FORMS_KEY
+          ? ['https://api.web3forms.com/submit', { access_key: WEB3FORMS_KEY, subject, from_name: d.name, name: d.name, email: d.email, message: d.message }]
+          : ['https://formsubmit.co/ajax/' + MAIL, { name: d.name, email: d.email, subject: d.subject, message: d.message, _subject: subject, _replyto: d.email, _template: 'table', _captcha: 'false' }];
         try {
-          const r = await fetch('https://formsubmit.co/ajax/' + MAIL, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, message: d.message,
-              _subject: `Portfolio · ${d.subject.trim() || 'New message'} · ${d.name}`, _replyto: d.email, _template: 'table', _captcha: 'false', _honey: d._honey }),
-          });
+          const r = await fetch(req[0], { method: 'POST', signal: ac.signal,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(req[1]) });
           const j = await r.json().catch(() => ({}));
           if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
-          form.reset(); state.textContent = 'Sent ✓'; msg.textContent = "Message received. I'll reply to the email you gave.";
+          done();
         } catch (err) {
-          state.textContent = 'Not sent'; msg.innerHTML = "Couldn't send the message. " + fallback;
-        } finally { btn.disabled = false; }
+          const body = `${d.message}\n\n— ${d.name} <${d.email}>`;
+          const href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          state.textContent = 'Not sent';
+          msg.innerHTML = `The mail relay didn't respond. <a href="${href}">Open it in your email app</a>, already filled in, or write to ${MAIL}.`;
+        } finally { clearTimeout(timer); clearInterval(tick); btn.disabled = false; }
       });
     })();
 
