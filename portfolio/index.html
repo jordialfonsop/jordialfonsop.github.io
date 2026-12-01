@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jordi Alfonso — XR Software Engineer</title>
-  <meta name="description" content="Jordi Alfonso, XR Software Engineer in Barcelona. AR and VR software in Unity and Unreal Engine, with a focus on medical applications.">
+  <meta name="description" content="Jordi Alfonso, XR Software Engineer in Barcelona. Virtual, augmented and mixed reality applications in Unity and Unreal Engine for healthcare, automotive, research, architecture and games.">
   <meta name="theme-color" content="#0C0C0D">
   <meta property="og:title" content="Jordi Alfonso — XR Software Engineer">
   <meta property="og:description" content="AR / VR / MR software in Unity and Unreal Engine. Barcelona.">
@@ -115,6 +115,11 @@
     .about p.lead + p { color: var(--grey); margin-top: 18px; max-width: 40em; }
     .about p.lead + p b { color: var(--white); font-weight: 500; }
     @media (max-width: 620px) { .about { grid-template-columns: 1fr; } .about > .micro { display: none; } }
+    ol.sectors { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0 24px; border-top: 1px solid var(--white); }
+    ol.sectors li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 10px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+    ol.sectors .i { grid-row: span 2; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--grey); padding-top: 4px; }
+    ol.sectors b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+    ol.sectors span.w { font-family: var(--mono); font-size: 12px; color: var(--grey); }
 
     /* experience */
     ol.timeline { list-style: none; }
@@ -141,10 +146,21 @@
     article.proj::before, article.proj::after { content: ""; position: absolute; width: 12px; height: 12px; border: 0 solid var(--white); }
     article.proj::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
     article.proj::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
-    .proj .viz { height: 150px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
-    .proj .viz pre { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 10px; line-height: 10px; color: var(--white); }
-    .proj .viz .id { position: absolute; top: 10px; left: 12px; }
-    .proj .viz .badge { position: absolute; top: 9px; right: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; background: var(--white); color: var(--bg); padding: 2px 6px; font-weight: 700; }
+    /* project visual: a real capture (monochrome until hovered) or an animated schematic */
+    .proj .viz { position: relative; margin: 0; aspect-ratio: 16 / 10; max-width: 100%; border-bottom: 1px solid var(--line); overflow: hidden; background: #08080A; }
+    .proj .viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .proj .viz .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+      filter: grayscale(1) contrast(1.15) brightness(1.05); transition: opacity .9s ease, filter .45s ease; }
+    .proj .viz .shots img.on { opacity: 1; }
+    article.proj:hover .viz .shots img, article.proj:focus-within .viz .shots img { filter: none; }
+    .proj .viz.capture::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .3) 2px 3px); transition: opacity .45s ease; }
+    article.proj:hover .viz.capture::after, article.proj:focus-within .viz.capture::after { opacity: .35; }
+    .proj .viz .tag { position: absolute; z-index: 2; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      background: rgba(12, 12, 13, .78); color: var(--grey); padding: 2px 6px; }
+    .proj .viz .id { top: 9px; left: 10px; color: var(--white); }
+    .proj .viz figcaption { bottom: 9px; left: 10px; }
+    .proj .viz .badge { position: absolute; z-index: 2; top: 9px; right: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; background: var(--white); color: var(--bg); padding: 2px 6px; font-weight: 700; }
     .proj .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .proj h3 { font-size: 20px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
     .proj p { color: #C9C9CC; font-size: 15px; }
@@ -162,13 +178,23 @@
     ul.awards p { color: #C9C9CC; font-size: 15px; }
 
     /* stack */
-    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 8px 48px; }
-    .bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding-block: 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
-    .bar .k { color: var(--white); }
-    .bar .meter { color: var(--white); white-space: pre; overflow: hidden; letter-spacing: .02em; }
-    .bar .meter em { color: var(--dim); font-style: normal; }
-    .bar .n { color: var(--grey); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .stack-note { margin-top: 14px; }
+    .stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+    .kbox { position: relative; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-width: 0; transition: border-color .2s ease; }
+    .kbox:hover { border-color: var(--white); }
+    .kbox::before, .kbox::after { content: ""; position: absolute; width: 12px; height: 12px; border: 0 solid var(--white); }
+    .kbox::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+    .kbox::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+    .kbox .viz { position: relative; height: 150px; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .kbox .viz pre { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 10px; line-height: 10px; color: var(--white); }
+    .kbox .viz .micro { position: absolute; top: 10px; }
+    .kbox .viz .id { left: 12px; }
+    .kbox .viz .n { right: 12px; font-variant-numeric: tabular-nums; }
+    .kbox .body { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .kbox h3 { font-size: 20px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+    .kbox ul { list-style: none; }
+    .kbox li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding-block: 8px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+    .kbox li:last-child { border-bottom: 0; }
+    .kbox li span { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; color: var(--grey); text-align: right; }
 
     /* education */
     .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
@@ -214,6 +240,7 @@
         <li><a class="nl" href="#experience">Experience</a></li>
         <li><a class="nl" href="#projects">Projects</a></li>
         <li><a class="nl" href="#awards">Awards</a></li>
+        <li><a class="nl" href="#stack">Stack</a></li>
         <li class="keep"><a class="nl" href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -252,10 +279,18 @@
         <div class="about reveal">
           <span class="micro">// Summary</span>
           <div>
-            <p class="lead">I build augmented and virtual reality software, much of it for medicine: tools that let clinicians see inside the heart and plan a procedure before touching a patient.</p>
-            <p>I work in <b>Unity</b> and <b>Unreal Engine</b>, in <b>C#</b> and <b>C++</b>. I've shipped XR at <b>VirTest</b>, <b>CERN</b>, <b>Volkswagen Group Services</b> and <b>PRODUKTIA</b>, and I now work as an XR Software Engineer at <b>VRAIn</b> while studying a Master's in Computational Biomedical Engineering at Universitat Pompeu Fabra.</p>
+            <p class="lead">I build virtual, augmented and mixed reality applications for industries that each need XR for a different reason: healthcare, automotive, scientific research, architecture and games.</p>
+            <p>Each sector asks something different of the headset. Healthcare needs precision, a research exhibit needs an interface visitors understand in seconds, and a game needs objects that feel right in the hand. I cover the whole build in <b>Unity</b> and <b>Unreal Engine</b>, in <b>C#</b> and <b>C++</b>: interaction, locomotion, multi-user networking and passthrough mixed reality. Today I'm an XR Software Engineer at <b>VRAIn</b> while studying a Master's in Computational Biomedical Engineering at Universitat Pompeu Fabra.</p>
           </div>
         </div>
+        <ol class="sectors reveal" aria-label="Industries">
+          <li><span class="i">IND.01</span><b>Healthcare</b><span class="w">VirTest · VRAIn: medical AR &amp; VR</span></li>
+          <li><span class="i">IND.02</span><b>Automotive</b><span class="w">Volkswagen Group Services: Unreal XR</span></li>
+          <li><span class="i">IND.03</span><b>Scientific research</b><span class="w">CERN: mixed-reality exhibit table</span></li>
+          <li><span class="i">IND.04</span><b>Client projects</b><span class="w">PRODUKTIA: VR for several companies</span></li>
+          <li><span class="i">IND.05</span><b>Architecture</b><span class="w">VR walkthroughs and locomotion</span></li>
+          <li><span class="i">IND.06</span><b>Games</b><span class="w">Award-winning hackathon VR games</span></li>
+        </ol>
       </div>
     </section>
 
@@ -334,29 +369,31 @@
         <div class="sec-head reveal"><span class="micro">SEC.03</span><h2 data-scramble>Projects</h2></div>
         <div class="grid">
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.01</span><pre data-shape="ico"></pre></div>
+            <figure class="viz schematic"><span class="tag id">P.01</span><canvas data-scene="aridaa" aria-hidden="true"></canvas><figcaption class="tag">Schematic // LAA device sizing</figcaption></figure>
             <div class="body">
               <h3>ARIDAA Training</h3>
-              <p>AR app to explore the heart's left atrium and get a recommended size for the occlusion device that prevents strokes.</p>
-              <dl><dt>Type</dt><dd>Augmented Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Field</dt><dd>Cardiology</dd></dl>
+              <p>Passthrough app for Meta Quest to explore the heart's left atrium and get a recommended size for the occlusion device that prevents strokes.</p>
+              <dl><dt>Type</dt><dd>Augmented Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Device sizing</dd><dt>Sector</dt><dd>Healthcare</dd></dl>
               <div class="links"><a class="btn" href="https://github.com/jordialfonsop/ARIDAA-Training" target="_blank" rel="noopener">GitHub ↗</a></div>
             </div>
           </article>
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.02</span><span class="badge">CERN</span><pre data-shape="cube"></pre></div>
+            <figure class="viz schematic"><span class="tag id">P.02</span><span class="badge">CERN</span><canvas data-scene="table" aria-hidden="true"></canvas><figcaption class="tag">Schematic // Object identification</figcaption></figure>
             <div class="body">
               <h3>Interactive Table Screen</h3>
               <p>Mixed-reality table at CERN: put physical objects on the screen to identify them and read about them, or play a placement puzzle.</p>
-              <dl><dt>Type</dt><dd>Mixed Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Year</dt><dd>2023</dd></dl>
+              <dl><dt>Type</dt><dd>Mixed Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Object recognition</dd><dt>Sector</dt><dd>Scientific research</dd></dl>
               <div class="links"><a class="btn" href="https://repository.cern/records/bmke2-k5w47/preview/Summer_Report_Jordi_Alfonso_Poza.pdf" target="_blank" rel="noopener">Report ↗</a></div>
             </div>
           </article>
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.03</span><span class="badge">3rd · HackUPC</span><pre data-shape="pyramid"></pre></div>
+            <figure class="viz capture"><span class="tag id">P.03</span><span class="badge">3rd · HackUPC</span>
+              <div class="shots"><img src="https://img.itch.zone/aW1nLzEyMTc5NDczLmpwZw==/original/gBtTx%2B.jpg" alt="Castle Quest: inside the virtual castle" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <figcaption class="tag" data-src="itch.io">Capture 1/1 // itch.io</figcaption></figure>
             <div class="body">
               <h3>Castle Quest: The Search for the Treasure</h3>
-              <p>VR escape room built in a weekend at HackUPC 2023, where it took third place.</p>
-              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Event</dt><dd>HackUPC 2023</dd></dl>
+              <p>VR escape room built in 36 hours at HackUPC 2023: grab, throw and break objects to solve the castle's puzzles. Third place.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Physics interaction</dd><dt>Sector</dt><dd>Games</dd></dl>
               <div class="links">
                 <a class="btn" href="https://jordialfonsop.itch.io/castle-quest-the-search-for-the-treasure" target="_blank" rel="noopener">itch.io ↗</a>
                 <a class="btn" href="https://devpost.com/software/castle-quest-the-search-for-the-treassure" target="_blank" rel="noopener">Devpost ↗</a>
@@ -364,38 +401,46 @@
             </div>
           </article>
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.04</span><span class="badge">Winner · HP</span><pre data-shape="octa"></pre></div>
+            <figure class="viz capture"><span class="tag id">P.04</span><span class="badge">Winner · HP</span>
+              <div class="shots"><img src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/001/921/002/datas/gallery.jpg" alt="VR Collaborator: a shared meeting room" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <figcaption class="tag" data-src="Devpost">Capture 1/1 // Devpost</figcaption></figure>
             <div class="body">
               <h3>VR Collaborator</h3>
-              <p>Multi-user VR space for meeting other people, the winning entry of HP's coding challenge at HackUPC 2022.</p>
-              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Event</dt><dd>HackUPC 2022</dd></dl>
+              <p>Multi-user VR meeting space with a lobby, rooms and a shared blackboard. Winner of HP's challenge at HackUPC 2022.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Multi-user networking</dd><dt>Sector</dt><dd>Collaboration</dd></dl>
               <div class="links"><a class="btn" href="https://devpost.com/software/vr-collaborator" target="_blank" rel="noopener">Devpost ↗</a></div>
             </div>
           </article>
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.05</span><pre data-shape="prism"></pre></div>
+            <figure class="viz schematic"><span class="tag id">P.05</span><canvas data-scene="arch" aria-hidden="true"></canvas><figcaption class="tag">Schematic // Teleport + climb</figcaption></figure>
             <div class="body">
               <h3>Architecture Explorer</h3>
-              <p>VR walkthrough in Unreal Engine showing teleport and climbing locomotion that I built from scratch.</p>
-              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unreal Engine</dd><dt>Focus</dt><dd>Locomotion</dd></dl>
+              <p>VR walkthrough of an architectural space, with teleport and climbing locomotion I wrote from scratch in C++.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unreal Engine</dd><dt>Focus</dt><dd>Locomotion</dd><dt>Sector</dt><dd>Architecture</dd></dl>
               <div class="links"><a class="btn" href="https://github.com/jordialfonsop/ArchitectureExplorer" target="_blank" rel="noopener">GitHub ↗</a></div>
             </div>
           </article>
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.06</span><pre data-shape="torus"></pre></div>
+            <figure class="viz capture"><span class="tag id">P.06</span>
+              <div class="shots">
+                <img src="https://img.itch.zone/aW1nLzEwMjAyODAxLnBuZw==/original/qQ7yij.png" alt="Light Painter: the island" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <img src="https://img.itch.zone/aW1hZ2UvMTczMjk2NS8xMDIwMjc3MC5wbmc=/original/%2By37IW.png" alt="Light Painter: painting in VR" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <img src="https://img.itch.zone/aW1hZ2UvMTczMjk2NS8xMDIwMjc2OS5wbmc=/original/36DLM5.png" alt="Light Painter: the forest and beach" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              </div>
+              <figcaption class="tag" data-src="itch.io">Capture 1/3 // itch.io</figcaption></figure>
             <div class="body">
               <h3>Light Painter</h3>
-              <p>VR painting game set on a relaxing island.</p>
-              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Genre</dt><dd>Creative</dd></dl>
+              <p>Relaxing PC VR painting game on an island: draw in 3D, explore the forest and beach, shoot some basketball.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unreal Engine</dd><dt>Focus</dt><dd>3D drawing</dd><dt>Sector</dt><dd>Games</dd></dl>
               <div class="links"><a class="btn" href="https://jordialfonsop.itch.io/light-painter" target="_blank" rel="noopener">itch.io ↗</a></div>
             </div>
           </article>
           <article class="proj reveal">
-            <div class="viz"><span class="id micro">P.07</span><pre data-shape="tetra"></pre></div>
+            <figure class="viz schematic"><span class="tag id">P.07</span><canvas data-scene="coin" aria-hidden="true"></canvas><figcaption class="tag">Schematic // Rotate.cs</figcaption></figure>
             <div class="body">
               <h3>COIN</h3>
-              <p>VR experience created in Unity for a university project.</p>
-              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd></dl>
+              <p>University VR game in Unity built on the XR Interaction Toolkit, with custom hands and a coin-collecting game loop.</p>
+              <dl><dt>Type</dt><dd>Virtual Reality</dd><dt>Engine</dt><dd>Unity</dd><dt>Focus</dt><dd>Hand interaction</dd><dt>Sector</dt><dd>Games</dd></dl>
               <div class="links"><a class="btn" href="https://github.com/jordialfonsop/COIN" target="_blank" rel="noopener">GitHub ↗</a></div>
             </div>
           </article>
@@ -419,18 +464,38 @@
     <section class="sec" id="stack" data-sec="05" data-label="STACK">
       <div class="wrap">
         <div class="sec-head reveal"><span class="micro">SEC.05</span><h2 data-scramble>Stack</h2></div>
-        <div class="stack reveal" id="stackBars">
-          <!-- n = number of roles on LinkedIn where the skill was used -->
-          <div class="bar" data-n="6"><span class="k">Unity</span><span class="meter"></span><span class="n">6 roles</span></div>
-          <div class="bar" data-n="6"><span class="k">C#</span><span class="meter"></span><span class="n">6 roles</span></div>
-          <div class="bar" data-n="5"><span class="k">Virtual Reality</span><span class="meter"></span><span class="n">5 roles</span></div>
-          <div class="bar" data-n="5"><span class="k">Augmented Reality</span><span class="meter"></span><span class="n">5 roles</span></div>
-          <div class="bar" data-n="5"><span class="k">Mixed Reality</span><span class="meter"></span><span class="n">5 roles</span></div>
-          <div class="bar" data-n="1"><span class="k">Unreal Engine</span><span class="meter"></span><span class="n">1 role</span></div>
-          <div class="bar" data-n="1"><span class="k">C++</span><span class="meter"></span><span class="n">1 role</span></div>
-          <div class="bar" data-n="0"><span class="k">Blender / 3D</span><span class="meter"></span><span class="n">Courses</span></div>
+        <div class="stack">
+          <article class="kbox reveal">
+            <div class="viz" aria-hidden="true"><span class="micro id">K.01</span><span class="micro n">02</span><pre data-shape="cube"></pre></div>
+            <div class="body"><h3>Engines</h3>
+              <ul><li>Unity<span>6 roles</span></li><li>Unreal Engine<span>VW Group · 2 projects</span></li></ul></div>
+          </article>
+          <article class="kbox reveal">
+            <div class="viz" aria-hidden="true"><span class="micro id">K.02</span><span class="micro n">04</span><pre data-shape="tetra"></pre></div>
+            <div class="body"><h3>Languages</h3>
+              <ul><li>C#<span>Unity · every role</span></li><li>C++<span>Unreal Engine</span></li><li>JavaScript<span>CERN · React</span></li><li>PHP<span>Moodle</span></li></ul></div>
+          </article>
+          <article class="kbox reveal">
+            <div class="viz" aria-hidden="true"><span class="micro id">K.03</span><span class="micro n">05</span><pre data-shape="ico"></pre></div>
+            <div class="body"><h3>XR</h3>
+              <ul><li>Virtual Reality<span>5 roles</span></li><li>Augmented Reality<span>5 roles</span></li><li>Mixed Reality<span>Passthrough · CERN</span></li><li>Hand tracking<span>SensAI runner-up</span></li><li>Locomotion<span>Teleport · climb</span></li></ul></div>
+          </article>
+          <article class="kbox reveal">
+            <div class="viz" aria-hidden="true"><span class="micro id">K.04</span><span class="micro n">04</span><pre data-shape="octa"></pre></div>
+            <div class="body"><h3>SDKs &amp; Devices</h3>
+              <ul><li>XR Interaction Toolkit<span>Unity</span></li><li>Meta XR SDK<span>Depth API</span></li><li>Photon<span>Multiplayer</span></li><li>Meta Quest · Rift<span>Standalone · PC VR</span></li></ul></div>
+          </article>
+          <article class="kbox reveal">
+            <div class="viz" aria-hidden="true"><span class="micro id">K.05</span><span class="micro n">02</span><pre data-shape="torus"></pre></div>
+            <div class="body"><h3>3D Modelling</h3>
+              <ul><li>Blender<span>Modelling</span></li><li>Unreal environments<span>Level design</span></li></ul></div>
+          </article>
+          <article class="kbox reveal">
+            <div class="viz" aria-hidden="true"><span class="micro id">K.06</span><span class="micro n">04</span><pre data-shape="prism"></pre></div>
+            <div class="body"><h3>Web &amp; Backend</h3>
+              <ul><li>React<span>Discoverfy</span></li><li>Strapi<span>Headless CMS</span></li><li>AWS<span>PRODUKTIA</span></li><li>REST APIs<span>CERN Document Server</span></li></ul></div>
+          </article>
         </div>
-        <p class="micro stack-note reveal">Bar = number of roles where I used it professionally.</p>
       </div>
     </section>
 
@@ -500,18 +565,6 @@
       requestAnimationFrame(frame);
     }
 
-    /* ---------- ASCII meters ---------- */
-    function fillMeters(animate) {
-      document.querySelectorAll('#stackBars .bar').forEach((b, idx) => {
-        const n = +b.dataset.n, cells = 18, on = Math.round(n / 6 * cells), m = b.querySelector('.meter');
-        const paint = k => { m.innerHTML = '[' + '#'.repeat(k) + '<em>' + '·'.repeat(cells - k) + '</em>]'; };
-        if (!animate) return paint(on);
-        let k = 0; paint(0);
-        setTimeout(function step() { paint(k); if (k++ < on) setTimeout(step, 35); }, idx * 90);
-      });
-    }
-    fillMeters(false);
-
     /* ---------- scroll reveals ---------- */
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -519,7 +572,6 @@
         e.target.classList.add('in');
         e.target.querySelectorAll('[data-scramble]').forEach(scramble);
         if (e.target.matches('[data-scramble]')) scramble(e.target);
-        if (e.target.id === 'stackBars') fillMeters(!reduce);
         io.unobserve(e.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
@@ -596,7 +648,7 @@
     }
     requestAnimationFrame(loop);
 
-    /* ---------- ASCII wireframes (project cards) ---------- */
+    /* ---------- ASCII wireframes (stack boxes) ---------- */
     const SHAPES = (() => {
       const phi = (1 + Math.sqrt(5)) / 2;
       const ico = [[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]];
@@ -645,8 +697,8 @@
       for (const [x, y] of P) if (y >= 0 && y < Hh && x >= 0 && x < W) g[y][x] = '+';
       pre.textContent = g.map(r => r.join('')).join('\n');
     }
-    const cards = [...document.querySelectorAll('.proj pre[data-shape]')].map((pre, i) => {
-      const card = pre.closest('.proj'); const o = { pre, shape: pre.dataset.shape, vis: false, hot: false, phase: i * 1.7 };
+    const cards = [...document.querySelectorAll('.kbox pre[data-shape]')].map((pre, i) => {
+      const card = pre.closest('.kbox'); const o = { pre, shape: pre.dataset.shape, vis: false, hot: false, phase: i * 1.7 };
       card.addEventListener('mouseenter', () => o.hot = true); card.addEventListener('mouseleave', () => o.hot = false);
       card.addEventListener('focusin', () => o.hot = true); card.addEventListener('focusout', () => o.hot = false);
       wire(pre, o.shape, o.phase, false);
@@ -661,6 +713,171 @@
         cards.forEach(c => { if (c.vis) { c.phase += dt * (c.hot ? 2.2 : 1); wire(c.pre, c.shape, c.phase, c.hot); } });
         requestAnimationFrame(spin);
       })(last);
+    }
+
+    /* ---------- project visuals ---------- */
+    // Captures: real screenshots, monochrome until hovered, cycling when a project has several.
+    document.querySelectorAll('.proj .viz.capture').forEach(fig => {
+      const imgs = [...fig.querySelectorAll('.shots img')], cap = fig.querySelector('figcaption');
+      let k = 0, vis = false;
+      const show = () => { imgs.forEach((im, i) => im.classList.toggle('on', i === k)); cap.textContent = `Capture ${k + 1}/${imgs.length} // ${cap.dataset.src}`; };
+      show();
+      if (imgs.length > 1 && !reduce) {
+        new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(fig);
+        setInterval(() => { if (vis) { k = (k + 1) % imgs.length; show(); } }, 3400);
+      }
+    });
+
+    // Schematics: small line-drawn scenes of what each project does, for projects without public captures.
+    const DPR = Math.min(2, devicePixelRatio || 1);
+    const rot = ([x, y, z], ay, ax) => {
+      const X = x * Math.cos(ay) - z * Math.sin(ay); let Z = x * Math.sin(ay) + z * Math.cos(ay);
+      const Y = y * Math.cos(ax) - Z * Math.sin(ax); Z = y * Math.sin(ax) + Z * Math.cos(ax);
+      return [X, Y, Z];
+    };
+    // cam: {ay, ax, d (orbit distance), o (eye position for first-person), S (focal px), cx, cy}
+    const proj3 = (p, c) => {
+      const o = c.o || [0, 0, 0], q = rot([p[0] - o[0], p[1] - o[1], p[2] - o[2]], c.ay, c.ax), z = q[2] + (c.d || 0);
+      return z < 0.15 ? null : [c.cx + q[0] * c.S / z, c.cy - q[1] * c.S / z, z];
+    };
+    function poly(ctx, pts, c, alpha = 1, closed = false, dash = null) {
+      const P = pts.map(p => proj3(p, c));
+      ctx.globalAlpha = alpha; ctx.setLineDash(dash || []); ctx.beginPath();
+      let pen = false;
+      P.concat(closed ? [P[0]] : []).forEach(q => { if (!q) { pen = false; return; } pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; });
+      ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]);
+      return P;
+    }
+    const circle = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * Math.PI * 2));
+    const add = (a, b) => a.map((v, i) => v + b[i]), mul = (a, s) => a.map(v => v * s);
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const norm = a => mul(a, 1 / Math.hypot(...a));
+    function ring3(center, tangent, r, n = 20) {
+      const T = norm(tangent), N = norm(cross(T, Math.abs(T[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), B = cross(T, N);
+      return circle(n, a => add(center, add(mul(N, Math.cos(a) * r), mul(B, Math.sin(a) * r))));
+    }
+    function label(ctx, x, y, lines, align = 'left') {
+      ctx.font = '10px Cousine, "Liberation Mono", monospace'; ctx.textAlign = align; ctx.textBaseline = 'top';
+      lines.forEach((l, i) => { ctx.fillStyle = i ? '#7C7C80' : '#EDEDED'; ctx.fillText(l.toUpperCase(), x, y + i * 13); });
+    }
+    function brackets(ctx, x0, y0, x1, y1, k = 7) {
+      ctx.beginPath();
+      [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.moveTo(x + sx * k, y); ctx.lineTo(x, y); ctx.lineTo(x, y + sy * k); });
+      ctx.stroke();
+    }
+
+    const SCENES = {
+      // Left atrium + appendage, occluder at the ostium, catheter route, sizing callout.
+      aridaa(ctx, w, h, t) {
+        const c = { ay: t * 0.3 - 0.6, ax: 0.3, d: 5.2, S: Math.min(h * 1.5, w * 0.95), cx: w * 0.4, cy: h * 0.54 };
+        const R = (th, ph) => 1 + 0.1 * Math.sin(3 * th + ph) * Math.cos(2 * ph);
+        const S3 = (th, ph) => { const r = R(th, ph); return [r * Math.cos(ph) * Math.cos(th), 0.86 * r * Math.sin(ph), r * Math.cos(ph) * Math.sin(th)]; };
+        for (let ph = -1.2; ph <= 1.21; ph += 0.3) poly(ctx, circle(36, th => S3(th, ph)), c, 0.28, true);
+        for (let th = 0; th < Math.PI * 2; th += Math.PI / 6) poly(ctx, Array.from({ length: 19 }, (_, i) => S3(th, -1.45 + i / 18 * 2.9)), c, 0.18);
+        const A = s => [0.82 + 1.05 * s, 0.42 + 0.3 * s - 0.75 * s * s, 0.3 + 0.55 * s * s];
+        const rA = s => 0.34 * (1 - 0.6 * s) + 0.04 * Math.sin(s * 11);
+        const tan = s => add(A(s + 0.01), mul(A(s), -1));
+        const rings = [];
+        for (let i = 0; i <= 10; i++) { const s = i / 10; rings.push(ring3(A(s), tan(s), rA(s), 16)); poly(ctx, rings[i], c, 0.5, true); }
+        for (let j = 0; j < 16; j += 2) poly(ctx, rings.map(r => r[j]), c, 0.4);
+        const so = 0.1, oc = A(so), pulse = 0.5 + 0.5 * Math.sin(t * 3);
+        ctx.lineWidth = 1.6; poly(ctx, ring3(oc, tan(so), rA(so) * 1.22, 28), c, 1, true); ctx.lineWidth = 1;
+        const inner = ring3(oc, tan(so), rA(so) * 0.5, 8);
+        inner.forEach(p => poly(ctx, [oc, p], c, 0.8)); poly(ctx, inner, c, 0.8, true);
+        poly(ctx, [[-0.3, -2.4, 0.1], [-0.25, -1.3, 0.05], [-0.05, -0.55, 0.05], [0.4, 0.05, 0.2], add(oc, [-0.12, -0.05, -0.05]), oc], c, 0.9, false, [4, 3]);
+        const o2 = proj3(oc, c);
+        if (o2) {
+          const lx = w - 14, ly = 34;
+          ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(o2[0], o2[1]); ctx.lineTo(lx - 104, ly + 44); ctx.lineTo(lx, ly + 44); ctx.stroke(); ctx.globalAlpha = 1;
+          label(ctx, lx, ly, ['Ostium Ø 21.4 mm', 'Device → 24 mm', (pulse > 0.5 ? '■' : '□') + ' Fit OK'], 'right');
+        }
+      },
+      // Touch table seen from above: objects get scanned, bracketed and identified.
+      table(ctx, w, h, t) {
+        const c = { ay: 0.35 + Math.sin(t * 0.25) * 0.18, ax: 0.78, d: 6.4, S: Math.min(w * 1.12, h * 1.8), cx: w * 0.5, cy: h * 0.58 };
+        const X = 2.1, Z = 1.25;
+        poly(ctx, [[-X, 0, -Z], [X, 0, -Z], [X, 0, Z], [-X, 0, Z]], c, 0.95, true);
+        poly(ctx, [[-X, -0.25, -Z], [X, -0.25, -Z], [X, -0.25, Z], [-X, -0.25, Z]], c, 0.25, true);
+        [[-X, -Z], [X, -Z], [X, Z], [-X, Z]].forEach(([x, z]) => poly(ctx, [[x, 0, z], [x, -0.25, z]], c, 0.25));
+        for (let x = -X + 0.35; x < X; x += 0.35) poly(ctx, [[x, 0, -Z + 0.12], [x, 0, Z - 0.12]], c, 0.1);
+        for (let z = -Z + 0.3; z < Z; z += 0.3) poly(ctx, [[-X + 0.12, 0, z], [X - 0.12, 0, z]], c, 0.1);
+        const cyl = (x, z, r, hh) => { const b = circle(18, a => [x + r * Math.cos(a), 0.01, z + r * Math.sin(a)]), top = b.map(p => [p[0], hh, p[2]]); return { lines: [b, top, ...[0, 4, 9, 13].map(i => [b[i], top[i]])], closed: [true, true], pts: [...b, ...top] }; };
+        const box = (x, z, sx, sz, hh, a) => { const q = [[-sx, -sz], [sx, -sz], [sx, sz], [-sx, sz]].map(([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), z + u * Math.sin(a) + v * Math.cos(a)]); const b = q.map(([u, v]) => [u, 0.01, v]), top = q.map(([u, v]) => [u, hh, v]); return { lines: [b, top, ...b.map((p, i) => [p, top[i]])], closed: [true, true], pts: [...b, ...top] }; };
+        const cone = (x, z, r, hh) => { const b = circle(18, a => [x + r * Math.cos(a), 0.01, z + r * Math.sin(a)]), ap = [x, hh, z]; return { lines: [b, ...[0, 6, 12].map(i => [b[i], ap])], closed: [true], pts: [...b, ap] }; };
+        const objs = [{ x: -1.15, m: cyl(-1.15, 0.35, 0.3, 0.42) }, { x: 0.25, m: box(0.25, -0.35, 0.32, 0.22, 0.3, 0.5) }, { x: 1.3, m: cone(1.3, 0.45, 0.3, 0.6) }];
+        const sweep = (t * 0.45) % 1.6, sx = -X + Math.min(1, sweep) * 2 * X;
+        if (sweep < 1) { ctx.lineWidth = 1.5; poly(ctx, [[sx, 0.005, -Z], [sx, 0.005, Z]], c, 0.95); ctx.lineWidth = 1; for (let k = 1; k < 6; k++) poly(ctx, [[sx - k * 0.06, 0.005, -Z], [sx - k * 0.06, 0.005, Z]], c, 0.22 / k); }
+        objs.forEach((o, i) => {
+          const locked = sweep >= 1 || sx > o.x;
+          o.m.lines.forEach((l, j) => poly(ctx, l, c, locked ? 0.95 : 0.45, !!o.m.closed[j]));
+          if (!locked) return;
+          const P = o.m.pts.map(p => proj3(p, c)).filter(Boolean);
+          const x0 = Math.min(...P.map(p => p[0])) - 6, x1 = Math.max(...P.map(p => p[0])) + 6, y0 = Math.min(...P.map(p => p[1])) - 6, y1 = Math.max(...P.map(p => p[1])) + 6;
+          brackets(ctx, x0, y0, x1, y1);
+          label(ctx, x0, y0 - 16, ['Obj.0' + (i + 1) + ' ✓']);
+        });
+      },
+      // First-person interior: floor grid, columns, a climbing wall and a teleport arc to a target ring.
+      arch(ctx, w, h, t) {
+        const c = { ay: Math.sin(t * 0.22) * 0.12, ax: 0.12, o: [0, 0.35, -2.2], S: w * 0.52, cx: w * 0.5, cy: h * 0.44 };
+        const F = -1, C = 2.4, XL = -3, XR = 3, ZN = 0, ZF = 9;
+        for (let x = XL; x <= XR; x += 1) poly(ctx, [[x, F, ZN], [x, F, ZF]], c, 0.2);
+        for (let z = ZN; z <= ZF; z += 1) poly(ctx, [[XL, F, z], [XR, F, z]], c, 0.2);
+        poly(ctx, [[XL, F, ZF], [XR, F, ZF], [XR, C, ZF], [XL, C, ZF]], c, 0.5, true);
+        [XL, XR].forEach(x => { poly(ctx, [[x, F, ZN], [x, F, ZF]], c, 0.6); poly(ctx, [[x, C, ZN], [x, C, ZF]], c, 0.6); });
+        for (let z = 1; z <= ZF; z += 2) poly(ctx, [[XL, C, z], [XR, C, z]], c, 0.3);
+        poly(ctx, [[XL, 1.2, 2], [XL, 1.2, 4.5], [XL, 0, 4.5], [XL, 0, 2]], c, 0.45, true);
+        [[-1.7, 3], [1.7, 3], [-1.7, 6], [1.7, 6]].forEach(([x, z]) => { const s = 0.18; [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]].forEach(([u, v]) => poly(ctx, [[u, F, v], [u, C, v]], c, 0.55)); });
+        for (let i = 0; i < 14; i++) { const y = -0.4 + ((i * 37) % 11) / 11 * 2.4, z = 2 + ((i * 53) % 13) / 13 * 5, s = 0.09; poly(ctx, [[XR, y + s, z], [XR, y, z + s], [XR, y - s, z], [XR, y, z - s]], c, 0.7, true); }
+        const tgt = [Math.sin(t * 0.55) * 1.6, F, 4.2 + Math.cos(t * 0.37) * 2], st = [0.45, -0.25, -0.6];
+        const arc = Array.from({ length: 28 }, (_, i) => { const u = i / 27; return [st[0] + (tgt[0] - st[0]) * u, st[1] + (tgt[1] - st[1]) * u + 1.9 * u * (1 - u), st[2] + (tgt[2] - st[2]) * u]; });
+        ctx.lineWidth = 1.5; poly(ctx, arc, c, 1, false, [5, 4]); ctx.lineWidth = 1;
+        const pulse = (t * 1.4) % 1;
+        poly(ctx, circle(28, a => [tgt[0] + 0.42 * Math.cos(a), F, tgt[2] + 0.42 * Math.sin(a)]), c, 1, true);
+        poly(ctx, circle(28, a => [tgt[0] + (0.42 + pulse * 0.4) * Math.cos(a), F, tgt[2] + (0.42 + pulse * 0.4) * Math.sin(a)]), c, 1 - pulse, true);
+        poly(ctx, [tgt, add(tgt, [0, 0.8, 0])], c, 0.6);
+        const tp = proj3(add(tgt, [0, 0.8, 0]), c);
+        if (tp) label(ctx, tp[0] + 8, tp[1] - 6, ['Teleport', 'Valid · ' + Math.hypot(tgt[0] - st[0], tgt[2] - st[2]).toFixed(1) + ' m']);
+      },
+      // A holed coin spinning on its Y axis, as in the project's Rotate.cs.
+      coin(ctx, w, h, t) {
+        const a = t * 1.4, c = { ay: a, ax: 0.22, d: 4.6, S: Math.min(h * 1.05, w * 0.7), cx: w * 0.5, cy: h * 0.44 + Math.sin(t * 2) * 4 };
+        const th = 0.09, faces = [th, -th];
+        faces.forEach((z, k) => {
+          poly(ctx, circle(48, u => [Math.cos(u), Math.sin(u), z]), c, k ? 0.45 : 1, true);
+          poly(ctx, circle(40, u => [0.84 * Math.cos(u), 0.84 * Math.sin(u), z]), c, k ? 0.2 : 0.6, true);
+          const s = 0.26; poly(ctx, [[-s, -s, z], [s, -s, z], [s, s, z], [-s, s, z]], c, k ? 0.45 : 1, true);
+        });
+        for (let i = 0; i < 24; i++) { const u = i / 24 * Math.PI * 2; poly(ctx, [[Math.cos(u), Math.sin(u), th], [Math.cos(u), Math.sin(u), -th]], c, 0.35); }
+        [[0, 0.55], [0.55, 0], [0, -0.55], [-0.55, 0]].forEach(([x, y]) => { const s = 0.1; poly(ctx, [[x - s, y, th], [x + s, y, th]], c, 0.8); poly(ctx, [[x, y - s, th], [x, y + s, th]], c, 0.8); });
+        poly(ctx, circle(40, u => [1.5 * Math.cos(u), -1.3, 1.5 * Math.sin(u)]), { ...c, ay: 0 }, 0.3, true, [2, 4]);
+        const deg = ((a * 180 / Math.PI) % 360 + 360) % 360;
+        label(ctx, w - 12, 12, ['Rotate.cs', 'Y ' + String(Math.round(deg)).padStart(3, '0') + '°'], 'right');
+      },
+    };
+    const scenes = [...document.querySelectorAll('canvas[data-scene]')].map((cv, i) => {
+      const s = { cv, fn: SCENES[cv.dataset.scene], vis: false, t: i * 2.3 };
+      new IntersectionObserver(([e]) => s.vis = e.isIntersecting).observe(cv);
+      return s;
+    });
+    function paint(s) {
+      const w = s.cv.clientWidth, h = s.cv.clientHeight;
+      if (!w || !h) return;
+      if (s.cv.width !== Math.round(w * DPR) || s.cv.height !== Math.round(h * DPR)) { s.cv.width = Math.round(w * DPR); s.cv.height = Math.round(h * DPR); }
+      const ctx = s.cv.getContext('2d');
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = '#EDEDED'; ctx.lineWidth = 1; ctx.lineJoin = 'round';
+      s.fn(ctx, w, h, s.t);
+    }
+    scenes.forEach(paint);
+    addEventListener('resize', () => scenes.forEach(paint));
+    if (!reduce) {
+      let prev = performance.now();
+      (function tick(now) {
+        const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
+        scenes.forEach(s => { if (s.vis) { s.t += dt; paint(s); } });
+        requestAnimationFrame(tick);
+      })(prev);
     }
   })();
   </script>
