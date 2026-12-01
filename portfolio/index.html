@@ -229,14 +229,11 @@
     .msg-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
     #txState { color: var(--white); }
     form.msg label { display: flex; flex-direction: column; gap: 6px; }
-    form.msg input, form.msg textarea, form.msg select {
+    form.msg input, form.msg textarea {
       font: 16px/1.4 var(--mono); color: var(--white); background: transparent; border: 0; border-bottom: 1px solid var(--dim);
       padding: 6px 0 8px; border-radius: 0; width: 100%; transition: border-color .15s ease; }
-    form.msg select { appearance: none; cursor: pointer;
-      background: linear-gradient(45deg, transparent 50%, var(--grey) 50%) right 6px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--grey) 50%) right 0 center / 6px 6px no-repeat; }
-    form.msg select option { background: var(--panel); color: var(--white); }
     form.msg textarea { resize: vertical; min-height: 120px; }
-    form.msg input:focus, form.msg textarea:focus, form.msg select:focus { outline: none; border-bottom-color: var(--white); }
+    form.msg input:focus, form.msg textarea:focus { outline: none; border-bottom-color: var(--white); }
     form.msg [aria-invalid="true"] { border-bottom-color: var(--white); border-bottom-style: dashed; }
     form.msg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .msg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -300,7 +297,7 @@
       <div class="hero-meta">
         <div><span class="micro">Base</span><b>Barcelona, ES</b></div>
         <div><span class="micro">Now</span><b>XR Engineer @ VRAIn</b></div>
-        <div><span class="micro">Status</span><b>Open to freelance</b></div>
+        <div><span class="micro">Status</span><b>Open to connect</b></div>
       </div>
     </div>
     <div class="terrain-box" aria-hidden="true">
@@ -572,14 +569,7 @@
             <div class="msg-head"><span class="micro">TX // New message</span><span class="micro" id="txState">Ready</span></div>
             <label><span class="micro">Name</span><input name="name" type="text" required autocomplete="name" maxlength="120"></label>
             <label><span class="micro">Your email</span><input name="email" type="email" required autocomplete="email" maxlength="200"></label>
-            <label><span class="micro">About</span>
-              <select name="topic">
-                <option>Freelance project</option>
-                <option>Job opportunity</option>
-                <option>Collaboration</option>
-                <option>Something else</option>
-              </select>
-            </label>
+            <label><span class="micro">Subject</span><input name="subject" type="text" maxlength="160"></label>
             <label><span class="micro">Message</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
             <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="msg-foot">
@@ -594,7 +584,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <span class="micro">© 2026 Jordi Alfonso</span>
+      <span class="micro">Jordi Alfonso · XR Software Engineer</span>
       <span class="micro">Barcelona · 41.39°N 2.17°E</span>
     </div>
   </footer>
@@ -798,8 +788,8 @@
         try {
           const r = await fetch('https://formsubmit.co/ajax/' + MAIL, {
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ name: d.name, email: d.email, topic: d.topic, message: d.message,
-              _subject: `Portfolio · ${d.topic} · ${d.name}`, _replyto: d.email, _template: 'table', _captcha: 'false', _honey: d._honey }),
+            body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, message: d.message,
+              _subject: `Portfolio · ${d.subject.trim() || 'New message'} · ${d.name}`, _replyto: d.email, _template: 'table', _captcha: 'false', _honey: d._honey }),
           });
           const j = await r.json().catch(() => ({}));
           if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
